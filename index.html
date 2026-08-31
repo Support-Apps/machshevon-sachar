@@ -1,17 +1,1491 @@
 <!DOCTYPE html>
 <html lang="he" dir="rtl">
-  <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>מחשבון שכר</title>
-    <meta http-equiv="refresh" content="0; url=.uploads/21f8687b-c86b-4e23-ac61-da4223f84785_index.html" />
-    <style>
-      body{font-family:system-ui, -apple-system, "Assistant", Arial, sans-serif; padding:24px; color:#2E2A24;}
-      a{color:#8A6539;}
-    </style>
-  </head>
-  <body>
-    אם לא הופנית אוטומטית, אפשר לפתוח את המחשבון מכאן:
-    <a href=".uploads/21f8687b-c86b-4e23-ac61-da4223f84785_index.html">מחשבון שכר</a>.
-  </body>
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>מחשבון שכר</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Rubik:wght@500;600;700;800&family=Assistant:wght@400;500;600;700&family=JetBrains+Mono:wght@500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --paper:#FFFFFF;
+    --paper-2:#F6F2E9;
+    --ink:#2E2A24;
+    --ink-soft:#7A6F5E;
+    --line:#E3DCC9;
+    --teal:#B08552;
+    --teal-dark:#8A6539;
+    --teal-tint:#F1E6D3;
+    --amber:#B9822C;
+    --amber-tint:#F3E6CE;
+    --white:#FFFFFF;
+    --shadow: 0 1px 2px rgba(40,35,25,0.05), 0 6px 20px rgba(40,35,25,0.06);
+    --radius: 0px;
+  }
+  *{box-sizing:border-box;}
+  html,body{margin:0;padding:0;}
+  body{
+    background:var(--paper);
+    color:var(--ink);
+    font-family:'Assistant', sans-serif;
+    line-height:1.5;
+    min-height:100vh;
+    padding:32px 16px 80px;
+  }
+  .wrap{max-width:1040px;margin:0 auto;}
+  .bsd-mark{
+    text-align:right;
+    font-size:13px;
+    color:var(--ink-soft);
+    margin-bottom:6px;
+  }
+  header.page-head{margin-bottom:28px;}
+  header.page-head h1{
+    font-family:'Rubik',sans-serif;
+    font-weight:800;
+    font-size:clamp(24px,4vw,34px);
+    margin:0 0 8px;
+    letter-spacing:-0.01em;
+  }
+  header.page-head p{
+    color:var(--ink-soft);
+    margin:0;
+    font-size:15px;
+    max-width:640px;
+  }
+  .card{
+    background:var(--white);
+    border:1px solid var(--line);
+    border-radius:0;
+    box-shadow:var(--shadow);
+    padding:22px 24px;
+    margin-bottom:20px;
+  }
+  .card h2{
+    font-family:'Rubik',sans-serif;
+    font-size:16px;
+    font-weight:700;
+    margin:0 0 4px;
+    display:flex;
+    align-items:center;
+    gap:8px;
+  }
+  .step-num{
+    display:inline-flex;
+    align-items:center;
+    justify-content:center;
+    width:22px;height:22px;
+    border-radius:0;
+    background:var(--teal);
+    color:#fff;
+    font-family:'JetBrains Mono',monospace;
+    font-size:12px;
+    font-weight:700;
+    flex:none;
+  }
+  .card .hint{color:var(--ink-soft);font-size:13.5px;margin:2px 0 16px;}
+
+  /* wage input */
+  .wage-row{display:flex;align-items:center;gap:12px;flex-wrap:wrap;}
+  .wage-row label{font-weight:600;font-size:14.5px;}
+  .wage-input-box{
+    display:flex;align-items:center;gap:6px;
+    background:var(--paper);
+    border:1px solid var(--line);
+    border-radius:0;
+    padding:8px 12px;
+  }
+  .wage-input-box input{
+    width:90px;
+    border:none;background:none;outline:none;
+    font-family:'JetBrains Mono',monospace;
+    font-size:16px;font-weight:600;color:var(--ink);
+    text-align:center;
+  }
+  .wage-input-box span{color:var(--ink-soft);font-size:14px;}
+
+  /* upload */
+  .dropzone{
+    border:2px dashed var(--line);
+    border-radius:0;
+    padding:34px 20px;
+    text-align:center;
+    cursor:pointer;
+    transition:border-color .15s ease, background .15s ease;
+    background:var(--paper);
+  }
+  .dropzone:hover, .dropzone.drag{
+    border-color:var(--teal);
+    background:var(--teal-tint);
+  }
+  .dropzone .icon{font-size:30px;margin-bottom:8px;display:block;}
+  .dropzone .main-txt{font-weight:700;font-size:15.5px;}
+  .dropzone .sub-txt{color:var(--ink-soft);font-size:13px;margin-top:4px;}
+  input[type=file]{display:none;}
+
+  .file-bar{
+    display:flex;align-items:center;justify-content:space-between;
+    gap:10px;flex-wrap:wrap;
+    background:var(--teal-tint);
+    border:1px solid var(--teal);
+    border-radius:0;
+    padding:10px 14px;
+    font-size:13.5px;
+    margin-top:14px;
+  }
+  .file-bar .name{font-weight:700;}
+  .file-bar button{
+    background:none;border:none;color:var(--teal-dark);
+    font-weight:700;font-size:13px;cursor:pointer;
+    text-decoration:underline;
+  }
+
+  .status-line{
+    display:flex;align-items:center;gap:8px;
+    font-size:13.5px;color:var(--ink-soft);
+    margin-top:12px;
+  }
+  .spinner{
+    width:14px;height:14px;border-radius:50%;
+    border:2px solid var(--line);
+    border-top-color:var(--teal);
+    animation:spin .8s linear infinite;
+    flex:none;
+  }
+  @keyframes spin{to{transform:rotate(360deg);}}
+  .status-line.ok{color:var(--teal-dark);}
+  .status-line.warn{color:var(--amber);}
+
+  /* preview stacked full-width above the rate table, so there's room to
+     actually read and select text */
+  .work-grid{
+    display:grid;
+    grid-template-columns: 1.25fr 0.75fr;
+    gap:20px;
+    align-items:start;
+  }
+  @media (max-width: 960px){
+    .work-grid{grid-template-columns:1fr;}
+  }
+  .preview-box{
+    border:1px solid var(--line);
+    border-radius:0;
+    overflow:hidden;
+    background:var(--paper-2);
+    display:flex;flex-direction:column;
+    position:sticky;
+    top:16px;
+    align-self:start;
+  }
+  @media (max-width: 960px){
+    .preview-box{position:relative;top:auto;}
+  }
+  .preview-box .preview-toolbar{
+    display:flex;align-items:center;gap:8px;
+    padding:8px 10px;
+    border-bottom:1px solid var(--line);
+    background:var(--white);
+  }
+  .preview-toolbar .toolbar-spacer{margin-right:auto;}
+  .preview-toolbar button{
+    border:1px solid var(--line);background:var(--paper);
+    padding:3px 10px;cursor:pointer;font-size:14px;font-weight:700;
+    color:var(--ink);
+  }
+  .preview-toolbar button:hover{background:var(--teal-tint);}
+  .preview-toolbar #zoomLevel{font-size:12.5px;color:var(--ink-soft);min-width:38px;text-align:center;}
+  .precise-btn{
+    background:var(--paper) !important;
+    color:var(--ink) !important;
+    font-size:12.5px !important;
+    padding:5px 10px !important;
+  }
+  .precise-btn.on{
+    background:var(--amber-tint) !important;
+    border-color:var(--amber) !important;
+    color:var(--amber) !important;
+  }
+  .copy-sel-btn{
+    background:var(--paper) !important;
+    color:var(--ink) !important;
+    font-size:12.5px !important;
+    padding:5px 10px !important;
+  }
+  .copy-all-btn{
+    background:var(--teal) !important;
+    color:#fff !important;
+    border-color:var(--teal) !important;
+    font-size:12.5px !important;
+    font-weight:700 !important;
+    padding:5px 12px !important;
+  }
+  .copy-all-btn:hover{background:var(--teal-dark) !important;}
+  .preview-box .preview-img-wrap{
+    /* height grows a bit with zoom so that up to ~120% you usually
+       still see the full view without an inner scrollbar */
+    height:clamp(320px, calc(72vh * var(--preview-zoom, 1)), 95vh);
+    min-height:320px;
+    overflow:auto;
+    background:repeating-linear-gradient(45deg, #E7E5DA 0 10px, #EEF0EA 10px 20px);
+    text-align:right;
+    scrollbar-width:thin;
+    scrollbar-color:rgba(122,111,94,0.55) transparent;
+  }
+  .preview-box .preview-img-wrap::-webkit-scrollbar{width:10px;height:10px;}
+  .preview-box .preview-img-wrap::-webkit-scrollbar-thumb{
+    background:rgba(122,111,94,0.45);
+    border-radius:10px;
+  }
+  .preview-box .preview-img-wrap::-webkit-scrollbar-track{background:transparent;}
+  .preview-inner{
+    position:relative;
+    display:inline-block;
+    transform-origin:top right;
+  }
+  .preview-inner img, .preview-inner canvas{
+    display:block;
+    width:100%;
+    user-select:none;
+    -webkit-user-select:none;
+    pointer-events:none;
+  }
+  .selection-rect{
+    position:absolute;
+    border:2px solid rgba(176,133,82,0.9);
+    background:rgba(176,133,82,0.18);
+    pointer-events:none;
+    z-index:99999;
+  }
+  .text-overlay{
+    position:absolute;
+    inset:0;
+    left:0;top:0;
+  }
+  .text-overlay span{
+    position:absolute;
+    color:transparent;
+    cursor:text;
+    white-space:pre;
+    transform-origin:right top;
+    line-height:1;
+    user-select:text;
+  }
+  .text-overlay span::selection{background:rgba(176,133,82,0.45);color:transparent;}
+  .precise-mode .text-overlay span{user-select:none;cursor:crosshair;}
+  .text-overlay span.selected-word{background:rgba(176,133,82,0.25);}
+  .preview-nav{
+    display:flex;align-items:center;justify-content:center;gap:10px;
+    padding:8px;font-size:13px;color:var(--ink-soft);
+    border-top:1px solid var(--line);background:var(--white);
+  }
+  .preview-nav button{
+    border:1px solid var(--line);background:var(--white);
+    border-radius:0;padding:2px 10px;cursor:pointer;font-size:13px;
+  }
+  .preview-nav button:disabled{opacity:.4;cursor:default;}
+  .overlay-hint{
+    font-size:12px;
+    color:var(--ink-soft);
+    padding:8px 10px;
+    margin:0;
+    border-top:1px solid var(--line);
+    background:var(--white);
+  }
+
+  /* extracted data grid */
+  .grid-actions{
+    display:flex;align-items:center;gap:14px;flex-wrap:wrap;
+    margin-bottom:12px;
+  }
+  .export-btn{
+    background:var(--teal);
+    color:#fff;
+    border:none;
+    padding:10px 18px;
+    font-family:'Rubik',sans-serif;
+    font-weight:700;
+    font-size:13.5px;
+    cursor:pointer;
+  }
+  .export-btn:hover{background:var(--teal-dark);}
+  .grid-note{font-size:13px;color:var(--ink-soft);}
+  .grid-scroll{
+    max-width:100%;
+    overflow:auto;
+    border:1px solid var(--line);
+    max-height:420px;
+  }
+  table.data-grid{
+    border-collapse:collapse;
+    font-family:'JetBrains Mono',monospace;
+    font-size:13px;
+    white-space:nowrap;
+  }
+  table.data-grid td{
+    border:1px solid var(--line);
+    padding:5px 9px;
+    background:var(--white);
+  }
+  table.data-grid td[contenteditable="true"]:focus{
+    outline:2px solid var(--teal);
+    outline-offset:-2px;
+    background:var(--teal-tint);
+  }
+
+  /* ledger table */
+  table.ledger{
+    width:100%;
+    border-collapse:collapse;
+    font-family:'JetBrains Mono', monospace;
+    font-size:14px;
+  }
+  table.ledger thead th{
+    text-align:right;
+    font-family:'Assistant',sans-serif;
+    font-weight:700;
+    font-size:12.5px;
+    color:var(--ink-soft);
+    padding:0 8px 8px;
+    border-bottom:1.5px solid var(--ink);
+  }
+  table.ledger tbody td{
+    padding:7px 8px;
+    border-bottom:1px dashed var(--line);
+    vertical-align:middle;
+  }
+  table.ledger tbody tr:last-child td{border-bottom:1px dashed var(--line);}
+  .pct-input, .hrs-input{
+    width:100%;
+    border:1px solid var(--line);
+    border-radius:0;
+    padding:6px 8px;
+    font-family:'JetBrains Mono',monospace;
+    font-size:14px;
+    text-align:center;
+    background:var(--paper);
+    color:var(--ink);
+  }
+  .pct-input:focus, .hrs-input:focus{outline:2px solid var(--teal);outline-offset:1px;}
+  .col-pct{width:26%;}
+  .col-hrs{width:26%;}
+  .col-sub{width:34%;color:var(--ink-soft);}
+  .col-del{width:14%;text-align:center;}
+  .del-btn{
+    border:none;background:none;color:#9A3B2E;cursor:pointer;
+    font-size:16px;font-weight:700;line-height:1;
+    padding:4px 6px;border-radius:0;
+  }
+  .del-btn:hover{background:#F3DEDA;}
+  .auto-badge{
+    display:inline-block;
+    font-family:'Assistant',sans-serif;
+    font-size:10.5px;font-weight:700;
+    background:var(--amber-tint);
+    color:var(--amber);
+    border-radius:0;
+    padding:1px 6px;
+    margin-right:6px;
+    vertical-align:middle;
+  }
+  .add-row-btn{
+    margin-top:12px;
+    background:none;
+    border:1.5px dashed var(--line);
+    color:var(--teal-dark);
+    font-weight:700;
+    font-size:13.5px;
+    padding:8px 14px;
+    border-radius:0;
+    cursor:pointer;
+    width:100%;
+  }
+  .add-row-btn:hover{border-color:var(--teal);background:var(--teal-tint);}
+
+  .calc-btn{
+    margin-top:18px;
+    width:100%;
+    background:var(--teal);
+    color:#fff;
+    border:none;
+    border-radius:0;
+    padding:14px;
+    font-family:'Rubik',sans-serif;
+    font-size:16px;
+    font-weight:700;
+    cursor:pointer;
+    transition:background .15s ease;
+  }
+  .calc-btn:hover{background:var(--teal-dark);}
+
+  /* receipt result */
+  .receipt{
+    background:var(--white);
+    border:1px solid var(--line);
+    border-radius:0;
+    padding:26px 24px 22px;
+    margin-top:22px;
+    box-shadow:var(--shadow);
+    animation:fadeIn .35s ease;
+  }
+  @media (prefers-reduced-motion: reduce){
+    .receipt{animation:none;}
+  }
+  @keyframes fadeIn{from{opacity:0;transform:translateY(6px);}to{opacity:1;transform:none;}}
+  .receipt h3{
+    font-family:'Rubik',sans-serif;
+    font-size:15px;margin:0 0 14px;
+    color:var(--ink-soft);
+    text-transform:uppercase;
+    letter-spacing:.04em;
+  }
+  table.receipt-tbl{width:100%;border-collapse:collapse;font-family:'JetBrains Mono',monospace;font-size:14px;}
+  table.receipt-tbl th{
+    text-align:right;font-family:'Assistant',sans-serif;font-weight:700;font-size:12px;
+    color:var(--ink-soft);padding:0 6px 8px;border-bottom:1.5px solid var(--ink);
+  }
+  table.receipt-tbl td{padding:6px 6px;border-bottom:1px dashed var(--line);}
+  .tear{
+    border:none;border-top:2px dashed var(--line);
+    margin:20px 0 16px;
+    position:relative;
+  }
+  .total-row{
+    display:flex;align-items:baseline;justify-content:space-between;
+    flex-wrap:wrap;gap:6px;
+  }
+  .total-row .label{font-family:'Rubik',sans-serif;font-weight:700;font-size:15px;}
+  .total-row .value{
+    font-family:'JetBrains Mono',monospace;
+    font-weight:700;font-size:30px;
+    color:var(--teal-dark);
+    font-variant-numeric: tabular-nums;
+  }
+  .disclaimer{color:var(--ink-soft);font-size:12px;margin-top:14px;}
+
+  .reset-btn{
+    display:block;margin:14px auto 0;
+    background:none;border:none;color:var(--ink-soft);
+    text-decoration:underline;font-size:13.5px;cursor:pointer;
+  }
+
+  .hidden{display:none !important;}
+  footer.note{
+    text-align:center;color:var(--ink-soft);font-size:12px;margin-top:30px;
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <div class="bsd-mark">בס"ד</div>
+
+  <header class="page-head">
+    <h1>מחשבון שכר</h1>
+    <p>מעלים דוח נוכחות (קובץ PDF או צילום מסך), מזינים את סך השעות בכל אחוז תעריף, והמחשבון מחשב את השכר ברוטו — ללא ניכויים.</p>
+  </header>
+
+  <!-- STEP 1: wage -->
+  <div class="card">
+    <h2><span class="step-num">1</span> שכר לשעה</h2>
+    <p class="hint">שיעור השכר שלפיו יחושבו כל השעות (לפני תוספות אחוז).</p>
+    <div class="wage-row">
+      <label for="wageInput">תעריף לשעה:</label>
+      <div class="wage-input-box">
+        <span>₪</span>
+        <input type="number" id="wageInput" value="41" min="0" step="0.1">
+        <span>לשעה</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- STEP 2: upload -->
+  <div class="card">
+    <h2><span class="step-num">2</span> העלאת דוח נוכחות</h2>
+    <p class="hint">ניתן להעלות קובץ PDF או תמונה/צילום מסך של הדוח.</p>
+
+    <div id="dropzone" class="dropzone">
+      <span class="icon">📄</span>
+      <div class="main-txt">גררו לכאן קובץ, או לחצו לבחירה</div>
+      <div class="sub-txt">PDF, PNG או JPG</div>
+      <input type="file" id="fileInput" accept="application/pdf,image/png,image/jpeg,image/webp">
+    </div>
+
+    <div id="fileBar" class="file-bar hidden">
+      <span>קובץ שהועלה: <span class="name" id="fileName"></span></span>
+      <button id="changeFileBtn" type="button">החלפת קובץ</button>
+    </div>
+
+    <div id="statusLine" class="status-line hidden">
+      <span class="spinner" id="statusSpinner"></span>
+      <span id="statusText"></span>
+    </div>
+  </div>
+
+  <!-- STEP 3: review + table (shown after upload) -->
+  <div class="card hidden" id="reviewCard">
+    <h2><span class="step-num">3</span> קריאת השעות והזנתן</h2>
+    <p class="hint">סמנו והעתיקו מספרים ישירות מעל התמונה/הדוח (כמו בגלריה של Windows), או קראו מהתצוגה, והזינו אותם בטבלה מימין לפי עמודת האחוז המתאימה.</p>
+
+    <div class="work-grid">
+      <div class="preview-box">
+        <div class="preview-toolbar">
+          <button id="zoomOutBtn" type="button" title="הקטנה">－</button>
+          <span id="zoomLevel">100%</span>
+          <button id="zoomInBtn" type="button" title="הגדלה">＋</button>
+          <span class="toolbar-spacer"></span>
+          <button id="preciseSelectBtn" type="button" class="precise-btn on" title="בחירה מדויקת לפי מלבן">בחירה מדויקת: פועלת</button>
+          <button id="copySelectionBtn" type="button" class="copy-sel-btn" title="העתקת הטקסט שסימנת">העתקת בחירה</button>
+          <button id="copyAllBtn" type="button" class="copy-all-btn hidden">בחירת הכל והעתקה</button>
+        </div>
+        <div class="preview-img-wrap" id="previewWrap">
+          <div class="preview-inner" id="previewInner"></div>
+        </div>
+        <div class="preview-nav hidden" id="pdfNav">
+          <button id="prevPageBtn" type="button">‹ הקודם</button>
+          <span id="pageIndicator"></span>
+          <button id="nextPageBtn" type="button">הבא ›</button>
+        </div>
+        <p class="overlay-hint" id="overlayHint">טיפ: להשיג דיוק בהעתקה — השאירו “בחירה מדויקת” פועלת וגררו מלבן סביב המספר/האזור הרצוי. אם תרצו סימון רגיל עם העכבר (כמו טקסט בדף), כבו את “בחירה מדויקת”.</p>
+      </div>
+
+      <div>
+        <table class="ledger">
+          <thead>
+            <tr>
+              <th class="col-pct">אחוז תעריף</th>
+              <th class="col-hrs">שעות</th>
+              <th class="col-sub">סכום משוער</th>
+              <th class="col-del"></th>
+            </tr>
+          </thead>
+          <tbody id="ratesBody"></tbody>
+        </table>
+        <button class="add-row-btn" id="addRowBtn" type="button">+ הוספת שורת אחוז</button>
+
+        <button class="calc-btn" id="calcBtn" type="button">חישוב שכר ברוטו</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- RESULT -->
+  <!-- STEP 5 -->
+  
+  <div class="receipt hidden" id="resultCard">
+    <h3>סיכום שכר ברוטו</h3>
+    <table class="receipt-tbl">
+      <thead>
+        <tr><th>אחוז</th><th>שעות</th><th>לשעה</th><th>סכום</th></tr>
+      </thead>
+      <tbody id="resultBody"></tbody>
+    </table>
+    <hr class="tear">
+    <div class="total-row">
+      <span class="label">סה״כ שכר ברוטו</span>
+      <span class="value" id="grandTotal">₪ 0.00</span>
+    </div>
+    <p class="disclaimer">חישוב ברוטו בלבד — לפני ניכויי מס הכנסה, ביטוח לאומי, פנסיה או כל ניכוי אחר.</p>
+  </div>
+
+  <button class="reset-btn hidden" id="resetBtn" type="button">התחלת דוח חדש</button>
+
+  <footer class="note">הזיהוי האוטומטי מהקובץ הוא ניסיון עזר בלבד ועלול לטעות — תמיד כדאי לוודא את השעות מול הדוח המקורי.</footer>
+</div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/tesseract.js/5.0.4/tesseract.min.js"></script>
+<script>
+(function(){
+  "use strict";
+
+  if (window.pdfjsLib) {
+    pdfjsLib.GlobalWorkerOptions.workerSrc = 'https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js';
+  }
+
+  // ---------- state ----------
+  var state = {
+    rates: [
+      {pct:100, hrs:0, auto:false},
+      {pct:122.5, hrs:0, auto:false},
+      {pct:125, hrs:0, auto:false},
+      {pct:142.5, hrs:0, auto:false},
+      {pct:150, hrs:0, auto:false},
+      {pct:153, hrs:0, auto:false},
+      {pct:178, hrs:0, auto:false},
+      {pct:184, hrs:0, auto:false},
+      {pct:200, hrs:0, auto:false},
+      {pct:214, hrs:0, auto:false},
+      {pct:250, hrs:0, auto:false},
+      {pct:300, hrs:0, auto:false}
+    ],
+    pdfDoc: null,
+    pdfPage: 1,
+    pdfPages: 1,
+    pdfPagesData: [],
+    currentViewport: null,
+    currentFile: null,
+    zoom: 1,
+    preciseMode: true,
+    overlayWords: []
+  };
+
+  // ---------- elements ----------
+  var $ = function(id){ return document.getElementById(id); };
+  var dropzone = $('dropzone');
+  var fileInput = $('fileInput');
+  var fileBar = $('fileBar');
+  var fileNameEl = $('fileName');
+  var changeFileBtn = $('changeFileBtn');
+  var statusLine = $('statusLine');
+  var statusText = $('statusText');
+  var reviewCard = $('reviewCard');
+  var previewWrap = $('previewWrap');
+  var pdfNav = $('pdfNav');
+  var prevPageBtn = $('prevPageBtn');
+  var nextPageBtn = $('nextPageBtn');
+  var pageIndicator = $('pageIndicator');
+  var previewInner = $('previewInner');
+  var zoomInBtn = $('zoomInBtn');
+  var zoomOutBtn = $('zoomOutBtn');
+  var zoomLevelEl = $('zoomLevel');
+  var preciseSelectBtn = $('preciseSelectBtn');
+  var copySelectionBtn = $('copySelectionBtn');
+  var copyAllBtn = $('copyAllBtn');
+  var ratesBody = $('ratesBody');
+  var addRowBtn = $('addRowBtn');
+  var calcBtn = $('calcBtn');
+  var resultCard = $('resultCard');
+  var resultBody = $('resultBody');
+  var grandTotalEl = $('grandTotal');
+  var resetBtn = $('resetBtn');
+  var wageInput = $('wageInput');
+
+  // ---------- upload handling ----------
+  dropzone.addEventListener('click', function(){ fileInput.click(); });
+  dropzone.addEventListener('dragover', function(e){ e.preventDefault(); dropzone.classList.add('drag'); });
+  dropzone.addEventListener('dragleave', function(){ dropzone.classList.remove('drag'); });
+  dropzone.addEventListener('drop', function(e){
+    e.preventDefault();
+    dropzone.classList.remove('drag');
+    if (e.dataTransfer.files && e.dataTransfer.files[0]) handleFile(e.dataTransfer.files[0]);
+  });
+  fileInput.addEventListener('change', function(){
+    if (fileInput.files && fileInput.files[0]) handleFile(fileInput.files[0]);
+  });
+  changeFileBtn.addEventListener('click', function(){
+    resetAll();
+  });
+  resetBtn.addEventListener('click', resetAll);
+
+  function resetAll(){
+    state.currentFile = null;
+    state.pdfDoc = null;
+    state.pdfPage = 1;
+    state.rates = [
+      {pct:100, hrs:0, auto:false},
+      {pct:122.5, hrs:0, auto:false},
+      {pct:125, hrs:0, auto:false},
+      {pct:142.5, hrs:0, auto:false},
+      {pct:150, hrs:0, auto:false},
+      {pct:153, hrs:0, auto:false},
+      {pct:178, hrs:0, auto:false},
+      {pct:184, hrs:0, auto:false},
+      {pct:200, hrs:0, auto:false},
+      {pct:214, hrs:0, auto:false},
+      {pct:250, hrs:0, auto:false},
+      {pct:300, hrs:0, auto:false}
+    ];
+    fileInput.value = '';
+    fileBar.classList.add('hidden');
+    statusLine.classList.add('hidden');
+    reviewCard.classList.add('hidden');
+    resultCard.classList.add('hidden');
+    resetBtn.classList.add('hidden');
+    previewInner.innerHTML = '';
+    pdfNav.classList.add('hidden');
+    copyAllBtn.classList.add('hidden');
+    state.zoom = 1;
+    previewInner.style.transform = 'scale(1)';
+    zoomLevelEl.textContent = '100%';
+    state.pdfPagesData = [];
+    state.currentViewport = null;
+    setPreciseMode(true);
+    renderRatesTable();
+  }
+
+  function setStatus(msg, mode){
+    statusLine.classList.remove('hidden','ok','warn');
+    if (mode) statusLine.classList.add(mode);
+    $('statusSpinner').style.display = (mode === 'ok' || mode === 'warn') ? 'none' : 'inline-block';
+    statusText.textContent = msg;
+  }
+
+  function handleFile(file){
+    state.currentFile = file;
+    fileNameEl.textContent = file.name;
+    fileBar.classList.remove('hidden');
+    reviewCard.classList.remove('hidden');
+    resultCard.classList.add('hidden');
+    resetBtn.classList.remove('hidden');
+    previewInner.innerHTML = '';
+    pdfNav.classList.add('hidden');
+    copyAllBtn.classList.add('hidden');
+    state.zoom = 1;
+    previewInner.style.transform = 'scale(1)';
+    zoomLevelEl.textContent = '100%';
+    state.pdfPagesData = [];
+    state.currentViewport = null;
+    setPreciseMode(true);
+
+    if (file.type === 'application/pdf') {
+      handlePdf(file);
+    } else {
+      handleImage(file);
+    }
+    reviewCard.scrollIntoView({behavior:'smooth', block:'start'});
+  }
+
+  // ---------- image path ----------
+  function handleImage(file){
+    var url = URL.createObjectURL(file);
+    var img = document.createElement('img');
+    img.src = url;
+    previewInner.appendChild(img);
+
+    if (!window.Tesseract) {
+      setStatus('לא ניתן לטעון את מנוע הזיהוי האוטומטי (בדקו חיבור לאינטרנט). אפשר להזין את השעות ידנית לפי התמונה.', 'warn');
+      return;
+    }
+    setStatus('מזהה את הנתונים מהתמונה… זה יכול לקחת עד כ-30 שניות', null);
+    Tesseract.recognize(file, 'heb+eng').then(function(result){
+      var text = (result.data && result.data.text) || '';
+      var words = (result.data && result.data.words) || [];
+      function attachOverlay(){
+        buildOverlayFromWords(img.naturalWidth, img.naturalHeight, words);
+      }
+      if (img.complete && img.naturalWidth) attachOverlay(); else img.onload = attachOverlay;
+      onTextExtracted(text, words);
+    }).catch(function(err){
+      console.error(err);
+      setStatus('הזיהוי האוטומטי נכשל. ניתן להזין את השעות ידנית לפי התמונה שמוצגת.', 'warn');
+    });
+  }
+
+  // Runs OCR (used for the scanned-PDF fallback) and builds the same
+  // selectable text overlay over the rendered page.
+  function runOcrAndDetect(source){
+    return Tesseract.recognize(source, 'heb+eng').then(function(result){
+      var text = (result.data && result.data.text) || '';
+      var words = (result.data && result.data.words) || [];
+      var canvas = previewInner.querySelector('canvas');
+      if (canvas) buildOverlayFromWords(canvas.width, canvas.height, words);
+      onTextExtracted(text, words);
+    });
+  }
+
+  // Builds a transparent, selectable text layer positioned on top of the
+  // image/canvas, one <span> per recognized word - the same idea as the
+  // "Text actions" overlay in the Windows Photo app.
+  function buildOverlayFromWords(naturalWidth, naturalHeight, words){
+    if (!naturalWidth || !naturalHeight || !words || !words.length) return;
+    var old = previewInner.querySelector('.text-overlay');
+    if (old) old.remove();
+    var baselineWidth = previewWrap.clientWidth || 320;
+    var scaleFactor = baselineWidth / naturalWidth;
+    previewInner.style.width = baselineWidth + 'px';
+    var overlay = document.createElement('div');
+    overlay.className = 'text-overlay';
+    overlay.style.width = baselineWidth + 'px';
+    overlay.style.height = (naturalHeight * scaleFactor) + 'px';
+    // Build span data, then sort in reading order so "גרירת סימון" תתנהג יותר צפוי.
+    var spanData = [];
+    words.forEach(function(w){
+      var b = w.bbox;
+      if (!b || !w.text || !w.text.trim()) return;
+      var left = b.x0 * scaleFactor;
+      var top = b.y0 * scaleFactor;
+      var width = Math.max((b.x1 - b.x0) * scaleFactor, 4);
+      var height = Math.max((b.y1 - b.y0) * scaleFactor, 4);
+      spanData.push({text: w.text, left: left, top: top, width: width, height: height});
+    });
+    spanData.sort(function(a, b){
+      // top ascending, then right-to-left (larger left first) for Hebrew/RTL.
+      if (Math.abs(a.top - b.top) > 2) return a.top - b.top;
+      return b.left - a.left;
+    });
+    state.overlayWords = [];
+    spanData.forEach(function(sd, i){
+      var span = document.createElement('span');
+      span.textContent = sd.text;
+      span.style.left = sd.left + 'px';
+      span.style.top = sd.top + 'px';
+      span.style.width = sd.width + 'px';
+      span.style.height = sd.height + 'px';
+      span.style.fontSize = Math.max(6, sd.height * 0.85) + 'px';
+      span.style.zIndex = i + 1;
+      span.dataset.l = String(sd.left);
+      span.dataset.t = String(sd.top);
+      span.dataset.w = String(sd.width);
+      span.dataset.h = String(sd.height);
+      overlay.appendChild(span);
+      state.overlayWords.push({el: span, text: sd.text, l: sd.left, t: sd.top, w: sd.width, h: sd.height});
+    });
+    previewInner.appendChild(overlay);
+    if (overlay.children.length) copyAllBtn.classList.remove('hidden');
+  }
+
+  // ---------- pdf path ----------
+  function handlePdf(file){
+    if (!window.pdfjsLib) {
+      setStatus('לא ניתן לטעון את מנוע קריאת ה-PDF (בדקו חיבור לאינטרנט).', 'warn');
+      return;
+    }
+    setStatus('טוען את קובץ ה-PDF…', null);
+    var url = URL.createObjectURL(file);
+    pdfjsLib.getDocument(url).promise.then(function(pdf){
+      state.pdfDoc = pdf;
+      state.pdfPages = pdf.numPages;
+      state.pdfPage = 1;
+      if (pdf.numPages > 1) {
+        pdfNav.classList.remove('hidden');
+        updatePageIndicator();
+      }
+      renderPdfPage(1);
+      // gather text + per-item positions/sizes from all pages for detection
+      // and for the selectable text overlay
+      var pagePromises = [];
+      for (var i=1;i<=pdf.numPages;i++){
+        pagePromises.push(pdf.getPage(i).then(function(p){
+          return p.getTextContent().then(function(tc){
+            var pageItems = tc.items.map(function(it){
+              return { text: it.str, x: it.transform[4], y: it.transform[5], width: it.width, height: it.height };
+            });
+            var flat = tc.items.map(function(it){ return it.str; }).join(' ');
+            return { items: pageItems, flat: flat };
+          });
+        }));
+      }
+      Promise.all(pagePromises).then(function(pages){
+        state.pdfPagesData = pages;
+        var combined = pages.map(function(p){ return p.flat; }).join(' \n ');
+        if (combined.replace(/\s/g,'').length > 20) {
+          refreshPdfOverlay();
+          onTextExtracted(combined, pages[0].items);
+        } else if (window.Tesseract) {
+          // scanned pdf - fall back to OCR on first page canvas
+          setStatus('הדוח נראה כסרוק — מריץ זיהוי מהתמונה…', null);
+          var canvas = previewInner.querySelector('canvas');
+          if (canvas) {
+            canvas.toBlob(function(blob){
+              runOcrAndDetect(blob).catch(function(err){
+                console.error(err);
+                setStatus('לא הצלחתי לזהות נתונים אוטומטית. ניתן להזין את השעות ידנית לפי התצוגה.', 'warn');
+              });
+            });
+          }
+        } else {
+          setStatus('לא נמצא טקסט לזיהוי אוטומטי בקובץ. ניתן להזין את השעות ידנית לפי התצוגה.', 'warn');
+        }
+      });
+    }).catch(function(err){
+      console.error(err);
+      setStatus('לא ניתן היה לפתוח את קובץ ה-PDF.', 'warn');
+    });
+  }
+
+  function renderPdfPage(pageNum){
+    state.pdfDoc.getPage(pageNum).then(function(page){
+      var viewport = page.getViewport({scale: 1.6});
+      var canvas = document.createElement('canvas');
+      canvas.width = viewport.width;
+      canvas.height = viewport.height;
+      previewInner.innerHTML = '';
+      previewInner.style.width = '';
+      previewInner.appendChild(canvas);
+      var ctx = canvas.getContext('2d');
+      page.render({canvasContext: ctx, viewport: viewport}).promise.then(function(){
+        state.currentViewport = viewport;
+        refreshPdfOverlay();
+      });
+    });
+  }
+
+  // Rebuilds the selectable text overlay for whichever PDF page is
+  // currently displayed, once that page's text positions are known.
+  function refreshPdfOverlay(){
+    var pageData = state.pdfPagesData && state.pdfPagesData[state.pdfPage - 1];
+    var canvas = previewInner.querySelector('canvas');
+    var viewport = state.currentViewport;
+    if (!pageData || !canvas || !viewport) return;
+    var old = previewInner.querySelector('.text-overlay');
+    if (old) old.remove();
+    var baselineWidth = previewWrap.clientWidth || 320;
+    var scaleFactor = baselineWidth / canvas.width;
+    previewInner.style.width = baselineWidth + 'px';
+    var overlay = document.createElement('div');
+    overlay.className = 'text-overlay';
+    overlay.style.width = baselineWidth + 'px';
+    overlay.style.height = (canvas.height * scaleFactor) + 'px';
+    // Build span data first, then sort in reading order so selection is more predictable.
+    var spanData = [];
+    pageData.items.forEach(function(it){
+      var t = (it.text || '');
+      if (!t.trim()) return;
+      var w = it.width || (t.length * 6);
+      var h = it.height || 10;
+      var pt = viewport.convertToViewportPoint(it.x, it.y);
+      var heightPx = h * viewport.scale;
+      var widthPx = w * viewport.scale;
+      var left = pt[0] * scaleFactor;
+      var top = (pt[1] - heightPx) * scaleFactor;
+      var dispW = Math.max(widthPx * scaleFactor, 4);
+      var dispH = Math.max(heightPx * scaleFactor, 4);
+      spanData.push({t:t, left:left, top:top, w:dispW, h:dispH,
+                     fontSize: Math.max(6, heightPx * scaleFactor * 0.85)});
+    });
+    spanData.sort(function(a, b){
+      if (Math.abs(a.top - b.top) > 2) return a.top - b.top;
+      return b.left - a.left;
+    });
+    state.overlayWords = [];
+    spanData.forEach(function(sd, i){
+      var span = document.createElement('span');
+      span.textContent = sd.t;
+      span.style.left = sd.left + 'px';
+      span.style.top = sd.top + 'px';
+      span.style.width = sd.w + 'px';
+      span.style.height = sd.h + 'px';
+      span.style.fontSize = sd.fontSize + 'px';
+      span.style.zIndex = i + 1;
+      span.dataset.l = String(sd.left);
+      span.dataset.t = String(sd.top);
+      span.dataset.w = String(sd.w);
+      span.dataset.h = String(sd.h);
+      overlay.appendChild(span);
+      state.overlayWords.push({el: span, text: sd.t, l: sd.left, t: sd.top, w: sd.w, h: sd.h});
+    });
+    previewInner.appendChild(overlay);
+    if (overlay.children.length) copyAllBtn.classList.remove('hidden');
+  }
+
+  // ---------- precise (rectangle) selection ----------
+  var selectionRectEl = null;
+  var dragState = { active:false, startX:0, startY:0, x:0, y:0 };
+
+  preciseSelectBtn.addEventListener('click', function(){
+    setPreciseMode(!state.preciseMode);
+  });
+
+  function setPreciseMode(on){
+    state.preciseMode = !!on;
+    if (state.preciseMode){
+      previewWrap.classList.add('precise-mode');
+      preciseSelectBtn.classList.add('on');
+      preciseSelectBtn.textContent = 'בחירה מדויקת: פועלת';
+    } else {
+      previewWrap.classList.remove('precise-mode');
+      preciseSelectBtn.classList.remove('on');
+      preciseSelectBtn.textContent = 'בחירה מדויקת: כבויה';
+    }
+    clearSelectionUi();
+  }
+
+  function clearSelectionUi(){
+    // remove drawn rect
+    if (selectionRectEl && selectionRectEl.parentNode) selectionRectEl.parentNode.removeChild(selectionRectEl);
+    selectionRectEl = null;
+    dragState.active = false;
+    // remove word highlight
+    (state.overlayWords || []).forEach(function(w){
+      if (w && w.el) w.el.classList.remove('selected-word');
+    });
+    // clear browser selection
+    try{ window.getSelection().removeAllRanges(); }catch(e){}
+  }
+
+  function getLocalPoint(e){
+    var r = previewInner.getBoundingClientRect();
+    var z = state.zoom || 1;
+    return {
+      x: (e.clientX - r.left) / z,
+      y: (e.clientY - r.top) / z
+    };
+  }
+
+  function normRect(x1, y1, x2, y2){
+    var left = Math.min(x1, x2);
+    var top = Math.min(y1, y2);
+    return { left:left, top:top, right:Math.max(x1, x2), bottom:Math.max(y1, y2),
+             width: Math.abs(x2 - x1), height: Math.abs(y2 - y1) };
+  }
+
+  function rectIntersects(a, b){
+    return !(a.right < b.left || a.left > b.right || a.bottom < b.top || a.top > b.bottom);
+  }
+
+  function pickWordsInRect(sel){
+    var picked = [];
+    (state.overlayWords || []).forEach(function(w){
+      if (!w || !w.text || !w.text.trim()) return;
+      var wr = { left:w.l, top:w.t, right:w.l + w.w, bottom:w.t + w.h };
+      if (rectIntersects(wr, sel)) picked.push(w);
+    });
+    picked.sort(function(a, b){
+      if (Math.abs(a.t - b.t) > 2) return a.t - b.t;
+      return b.l - a.l;
+    });
+    return picked;
+  }
+
+  function pickWordAtPoint(pt){
+    var best = null;
+    (state.overlayWords || []).forEach(function(w){
+      if (!w || !w.text || !w.text.trim()) return;
+      var inside = (pt.x >= w.l && pt.x <= (w.l + w.w) && pt.y >= w.t && pt.y <= (w.t + w.h));
+      if (!inside) return;
+      var area = w.w * w.h;
+      if (!best || area < best.area) best = { w: w, area: area };
+    });
+    return best ? [best.w] : [];
+  }
+
+  function normalizePlainTextForExcel(selText){
+    var cleaned = (selText || '')
+      .replace(/\u00A0/g, ' ')
+      .replace(/[ \t]+\r?\n/g, '\n')
+      .replace(/\r?\n[ \t]+/g, '\n')
+      .trim();
+    if (!cleaned) return '';
+    // Excel is generally happiest with CRLF line breaks
+    return cleaned.split('\n').filter(Boolean).join('\r\n');
+  }
+
+  // Cleans OCR noise so Excel paste is usable:
+  // - prevents "joined rows" turning into "88..0000"
+  // - drops table border junk like "---"
+  // - normalizes to a stable numeric-looking value when possible
+  function cleanExcelLine(line){
+    line = (line || '').replace(/\u00A0/g, ' ').trim();
+    if (!line) return '';
+
+    // Remove common border/box drawing artifacts
+    if (/^[-–—|]+$/.test(line)) return '';
+
+    // Keep original for fallback
+    var original = line;
+
+    // Extract a number-like token out of the OCR line
+    var token = line.replace(/[^\d.,-]/g, '');
+    if (!token || !/[0-9]/.test(token)) return original;
+
+    // Keep only a single leading minus
+    token = token.replace(/(?!^)-/g, '');
+
+    // Normalize commas to dots and collapse multiple dots
+    token = token.replace(/,/g, '.').replace(/\.{2,}/g, '.');
+
+    // If we still have multiple dots, keep the first as decimal separator
+    var dotCount = (token.match(/\./g) || []).length;
+    if (dotCount > 1){
+      var parts = token.split('.');
+      token = parts.shift() + '.' + parts.join('');
+    }
+
+    // Fix edge cases like ".00"
+    if (token[0] === '.') token = '0' + token;
+    if (token.endsWith('.')) token = token.slice(0, -1);
+
+    var v = parseFloat(token);
+    if (!isFinite(v)) return original;
+
+    // Heuristic for the very common error in this report:
+    // OCR sometimes "stacks" two identical digits (8+8) and adds extra dot,
+    // producing 88.0000 instead of 8.00. If it's clearly out of range for hours,
+    // and starts with two identical digits, collapse it.
+    if (v > 24 && /^(\d)\1/.test(token)){
+      var d = token.charAt(0);
+      // only collapse when decimals are basically zeros (88.0000 / 88.00 / 88)
+      if (/\.\d*0*$/.test(token) || !/\./.test(token)) {
+        v = parseFloat(d);
+      }
+    }
+
+    // Standardize display to two decimals (hours)
+    return v.toFixed(2);
+  }
+
+  function groupWordsByVisualLine(words){
+    var sorted = (words || []).slice().filter(function(w){
+      return w && w.text && w.text.trim();
+    }).sort(function(a, b){
+      // stricter threshold so we don't merge adjacent rows in dense tables
+      if (Math.abs(a.t - b.t) > 2) return a.t - b.t;
+      return a.l - b.l;
+    });
+    var lines = [];
+    sorted.forEach(function(w){
+      var placed = false;
+      var center = w.t + (w.h / 2);
+      for (var i=0; i<lines.length; i++){
+        var line = lines[i];
+        // tighter tolerance to avoid combining two different rows into one line
+        var tol = Math.max(4, Math.min(line.avgHeight, w.h) * 0.35);
+        if (Math.abs(center - line.center) <= tol){
+          line.words.push(w);
+          line.center = ((line.center * (line.words.length - 1)) + center) / line.words.length;
+          line.avgHeight = ((line.avgHeight * (line.words.length - 1)) + w.h) / line.words.length;
+          placed = true;
+          break;
+        }
+      }
+      if (!placed){
+        lines.push({ center: center, avgHeight: w.h, words: [w] });
+      }
+    });
+    return lines.map(function(line){
+      return line.words.sort(function(a, b){ return a.l - b.l; });
+    });
+  }
+
+  function joinWordsInLine(lineWords){
+    var out = '';
+    lineWords.forEach(function(w, idx){
+      var token = (w.text || '').trim();
+      if (!token) return;
+      if (!out) { out = token; return; }
+      var prev = lineWords[idx - 1];
+      var prevRight = prev.l + prev.w;
+      var gap = w.l - prevRight;
+      var compactJoin =
+        gap <= Math.max(4, Math.min(prev.h, w.h) * 0.35) ||
+        /^[.,:%/)\]-]/.test(token) ||
+        /[(/-]$/.test(out) ||
+        (/[\d.,/%-]$/.test(out) && /^[\d.,/%-]/.test(token));
+      out += compactJoin ? token : (' ' + token);
+    });
+    return out.trim();
+  }
+
+  function wordsToExcelText(words){
+    var lines = groupWordsByVisualLine(words);
+    return lines.map(function(line){
+      return cleanExcelLine(joinWordsInLine(line));
+    }).filter(Boolean).join('\r\n');
+  }
+
+  function getSelectedOverlayWords(){
+    var sel = window.getSelection && window.getSelection();
+    if (!sel || sel.rangeCount === 0) return [];
+    return (state.overlayWords || []).filter(function(w){
+      if (!w || !w.el) return false;
+      for (var i=0; i<sel.rangeCount; i++){
+        var range = sel.getRangeAt(i);
+        try {
+          if (range.intersectsNode && range.intersectsNode(w.el)) return true;
+        } catch(_e){}
+      }
+      return false;
+    });
+  }
+
+  function copyWords(words){
+    if (!words || !words.length) return;
+    var text = wordsToExcelText(words);
+    if (!text) return;
+    if (navigator.clipboard && navigator.clipboard.writeText){
+      navigator.clipboard.writeText(text).then(function(){
+        flashButton(preciseSelectBtn, 'הועתק!');
+      }).catch(function(){
+        flashButton(preciseSelectBtn, 'לא הצלחתי להעתיק');
+      });
+    } else {
+      flashButton(preciseSelectBtn, 'הדפדפן לא מאפשר העתקה');
+    }
+  }
+
+  function flashButton(btn, msg){
+    if (!btn) return;
+    var orig = btn.textContent;
+    btn.textContent = msg;
+    setTimeout(function(){ btn.textContent = orig; }, 1200);
+  }
+
+  function copyCurrentSelectionAsText(){
+    var sel = window.getSelection && window.getSelection();
+    var words = getSelectedOverlayWords();
+    var txt = words.length ? wordsToExcelText(words) : normalizePlainTextForExcel(sel ? sel.toString() : '');
+    if (!txt) { flashButton(copySelectionBtn, 'אין בחירה'); return; }
+    if (navigator.clipboard && navigator.clipboard.writeText){
+      navigator.clipboard.writeText(txt).then(function(){
+        flashButton(copySelectionBtn, 'הועתק!');
+      }).catch(function(){
+        flashButton(copySelectionBtn, 'לא הצלחתי להעתיק');
+      });
+    } else {
+      flashButton(copySelectionBtn, 'הדפדפן לא מאפשר העתקה');
+    }
+  }
+
+  copySelectionBtn.addEventListener('click', function(){
+    copyCurrentSelectionAsText();
+  });
+
+  // Force "Copy" to be plain-text when selection is inside the overlay,
+  // so the OS/apps won't treat it like an image copy.
+  document.addEventListener('copy', function(e){
+    try{
+      var sel = window.getSelection && window.getSelection();
+      if (!sel || sel.rangeCount === 0) return;
+      var anchor = sel.anchorNode;
+      if (!anchor) return;
+      var el = (anchor.nodeType === 1) ? anchor : anchor.parentElement;
+      if (!el) return;
+      var insideOverlay = !!el.closest && !!el.closest('.text-overlay');
+      if (!insideOverlay) return;
+      var chosenWords = getSelectedOverlayWords();
+      var plain = chosenWords.length ? wordsToExcelText(chosenWords) : normalizePlainTextForExcel(sel.toString());
+      if (!plain) return;
+      e.clipboardData.setData('text/plain', plain);
+      e.preventDefault();
+    } catch(_e){}
+  });
+
+  previewWrap.addEventListener('mousedown', function(e){
+    if (!state.preciseMode) return;
+    if (e.button !== 0) return;
+    var overlay = previewInner.querySelector('.text-overlay');
+    if (!overlay || !(state.overlayWords && state.overlayWords.length)) return;
+    // Prevent browser text-selection while we draw the rect
+    e.preventDefault();
+    clearSelectionUi();
+    var pt = getLocalPoint(e);
+    dragState.active = true;
+    dragState.startX = pt.x;
+    dragState.startY = pt.y;
+    dragState.x = pt.x;
+    dragState.y = pt.y;
+    selectionRectEl = document.createElement('div');
+    selectionRectEl.className = 'selection-rect';
+    previewInner.appendChild(selectionRectEl);
+    updateSelectionRect();
+  });
+
+  document.addEventListener('mousemove', function(e){
+    if (!dragState.active) return;
+    var pt = getLocalPoint(e);
+    dragState.x = pt.x;
+    dragState.y = pt.y;
+    updateSelectionRect();
+  });
+
+  document.addEventListener('mouseup', function(){
+    if (!dragState.active) return;
+    dragState.active = false;
+    if (!selectionRectEl) return;
+    var sel = normRect(dragState.startX, dragState.startY, dragState.x, dragState.y);
+    if (sel.width < 6 && sel.height < 6){
+      // Treat as click → pick single word
+      var pt = { x: dragState.x, y: dragState.y };
+      var one = pickWordAtPoint(pt);
+      one.forEach(function(w){ if (w.el) w.el.classList.add('selected-word'); });
+      copyWords(one);
+    } else {
+      var words = pickWordsInRect(sel);
+      words.forEach(function(w){ if (w.el) w.el.classList.add('selected-word'); });
+      copyWords(words);
+    }
+    // Keep highlight, remove only the rectangle
+    if (selectionRectEl && selectionRectEl.parentNode) selectionRectEl.parentNode.removeChild(selectionRectEl);
+    selectionRectEl = null;
+  });
+
+  function updateSelectionRect(){
+    if (!selectionRectEl) return;
+    var r = normRect(dragState.startX, dragState.startY, dragState.x, dragState.y);
+    selectionRectEl.style.left = r.left + 'px';
+    selectionRectEl.style.top = r.top + 'px';
+    selectionRectEl.style.width = r.width + 'px';
+    selectionRectEl.style.height = r.height + 'px';
+  }
+
+  prevPageBtn.addEventListener('click', function(){
+    if (state.pdfPage > 1){ state.pdfPage--; renderPdfPage(state.pdfPage); updatePageIndicator(); }
+  });
+  nextPageBtn.addEventListener('click', function(){
+    if (state.pdfPage < state.pdfPages){ state.pdfPage++; renderPdfPage(state.pdfPage); updatePageIndicator(); }
+  });
+  function updatePageIndicator(){
+    pageIndicator.textContent = 'עמוד ' + state.pdfPage + ' מתוך ' + state.pdfPages;
+    prevPageBtn.disabled = state.pdfPage <= 1;
+    nextPageBtn.disabled = state.pdfPage >= state.pdfPages;
+  }
+
+  // ---------- zoom controls ----------
+  zoomInBtn.addEventListener('click', function(){ setZoom((state.zoom || 1) + 0.25); });
+  zoomOutBtn.addEventListener('click', function(){ setZoom((state.zoom || 1) - 0.25); });
+  function setZoom(z){
+    z = Math.max(1, Math.min(4, z));
+    state.zoom = z;
+    previewInner.style.transform = 'scale(' + z + ')';
+    zoomLevelEl.textContent = Math.round(z * 100) + '%';
+    // Let the preview container height scale with zoom (reduces the need for
+    // an inner scrollbar at small zoom steps like 120%).
+    previewWrap.style.setProperty('--preview-zoom', String(z));
+  }
+
+  copyAllBtn.addEventListener('click', function(){
+    var overlay = previewInner.querySelector('.text-overlay');
+    if (!overlay) return;
+    var text = wordsToExcelText(state.overlayWords || []);
+    if (navigator.clipboard && navigator.clipboard.writeText){
+      navigator.clipboard.writeText(text).then(function(){
+        var orig = copyAllBtn.textContent;
+        copyAllBtn.textContent = 'הועתק!';
+        setTimeout(function(){ copyAllBtn.textContent = orig; }, 1500);
+      }).catch(function(){
+        selectOverlayFallback(overlay);
+      });
+    } else {
+      selectOverlayFallback(overlay);
+    }
+  });
+  function selectOverlayFallback(overlay){
+    var range = document.createRange();
+    range.selectNodeContents(overlay);
+    var sel = window.getSelection();
+    sel.removeAllRanges();
+    sel.addRange(range);
+  }
+
+  // ---------- extraction status ----------
+  // No more auto-filling the rate table or rebuilding a "smart" grid -
+  // both of those were built from noisy OCR/text-position guesses and could
+  // produce numbers that don't actually match the report. The reliable part
+  // is the text overlay on top of the real image/PDF (built separately in
+  // handleImage/refreshPdfOverlay): what you select there is exactly what
+  // was recognized, in its real place, so you can see immediately if it's
+  // right or wrong and copy only what you trust.
+  function onTextExtracted(text, items){
+    var hasText = (items && items.length) || (text && text.replace(/\s/g,'').length > 0);
+    if (hasText) {
+      setStatus('הזיהוי הושלם. סמנו את המספרים ישירות מעל התמונה/הדוח למטה והעתיקו אותם לטבלה.', 'ok');
+    } else {
+      setStatus('לא הצלחתי לזהות טקסט מהקובץ הזה. אפשר להזין את השעות ידנית לפי התצוגה למטה.', 'warn');
+    }
+  }
+
+  // ---------- rates table ----------
+  function renderRatesTable(){
+    ratesBody.innerHTML = '';
+    state.rates.forEach(function(row, idx){
+      var tr = document.createElement('tr');
+
+      var tdPct = document.createElement('td');
+      var pctInput = document.createElement('input');
+      pctInput.type = 'number';
+      pctInput.className = 'pct-input';
+      pctInput.value = row.pct;
+      pctInput.min = 0;
+      pctInput.step = '0.5';
+      pctInput.addEventListener('input', function(){
+        row.pct = parseFloat(pctInput.value) || 0;
+        row.auto = false;
+        updateSubtotals();
+      });
+      tdPct.appendChild(pctInput);
+      tr.appendChild(tdPct);
+
+      var tdHrs = document.createElement('td');
+      var hrsInput = document.createElement('input');
+      hrsInput.type = 'number';
+      hrsInput.className = 'hrs-input';
+      hrsInput.value = row.hrs;
+      hrsInput.step = '0.1';
+      hrsInput.min = 0;
+      hrsInput.addEventListener('input', function(){
+        row.hrs = parseFloat(hrsInput.value) || 0;
+        row.auto = false;
+        updateSubtotals();
+      });
+      tdHrs.appendChild(hrsInput);
+      tr.appendChild(tdHrs);
+
+      var tdSub = document.createElement('td');
+      tdSub.className = 'col-sub subtotal-cell';
+      if (row.auto) {
+        var badge = document.createElement('span');
+        badge.className = 'auto-badge';
+        badge.textContent = 'זוהה אוטומטית';
+        tdSub.appendChild(badge);
+      }
+      var subVal = document.createElement('span');
+      subVal.className = 'subtotal-val';
+      tdSub.appendChild(subVal);
+      tr.appendChild(tdSub);
+
+      var tdDel = document.createElement('td');
+      tdDel.className = 'col-del';
+      var delBtn = document.createElement('button');
+      delBtn.className = 'del-btn';
+      delBtn.type = 'button';
+      delBtn.textContent = '×';
+      delBtn.addEventListener('click', function(){
+        state.rates.splice(idx, 1);
+        renderRatesTable();
+      });
+      tdDel.appendChild(delBtn);
+      tr.appendChild(tdDel);
+
+      ratesBody.appendChild(tr);
+    });
+    updateSubtotals();
+  }
+
+  function updateSubtotals(){
+    var wage = parseFloat(wageInput.value) || 0;
+    var rows = ratesBody.querySelectorAll('tr');
+    rows.forEach(function(tr, idx){
+      var row = state.rates[idx];
+      if (!row) return;
+      var sub = row.hrs * wage * (row.pct/100);
+      var span = tr.querySelector('.subtotal-val');
+      if (span) span.textContent = '≈ ₪' + sub.toFixed(2);
+    });
+  }
+
+  wageInput.addEventListener('input', updateSubtotals);
+
+  addRowBtn.addEventListener('click', function(){
+    state.rates.push({pct:100, hrs:0, auto:false});
+    renderRatesTable();
+  });
+
+  // ---------- calculation ----------
+  calcBtn.addEventListener('click', function(){
+    var wage = parseFloat(wageInput.value) || 0;
+    var total = 0;
+    resultBody.innerHTML = '';
+    state.rates.forEach(function(row){
+      if (row.hrs <= 0) return;
+      var sub = row.hrs * wage * (row.pct/100);
+      total += sub;
+      var tr = document.createElement('tr');
+      tr.innerHTML =
+        '<td>' + row.pct + '%</td>' +
+        '<td>' + row.hrs.toFixed(2) + '</td>' +
+        '<td>₪' + wage.toFixed(2) + '</td>' +
+        '<td>₪' + sub.toFixed(2) + '</td>';
+      resultBody.appendChild(tr);
+    });
+    grandTotalEl.textContent = '₪ ' + total.toFixed(2);
+    resultCard.classList.remove('hidden');
+    resultCard.scrollIntoView({behavior:'smooth', block:'start'});
+  });
+
+  // ---------- init ----------
+  renderRatesTable();
+
+})();
+</script>
+</body>
 </html>
